@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jannatul Mawa — AI WordPress Developer</title>
+    <meta name="description" content="AI-powered WordPress websites for businesses. Custom development, AI integration & local business design. Based in Dhaka, Bangladesh.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:     #020817;
+            --bg2:    #040d1f;
+            --blue:   #2563eb;
+            --blue2:  #3b82f6;
+            --glow:   #60a5fa;
+            --white:  #eef4ff;
+            --muted:  #64748b;
+            --border: rgba(37,99,235,.18);
+            --bord2:  rgba(59,130,246,.35);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 17.5px;
+            background: var(--bg);
+            color: var(--white);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3,h4,h5,h6 { font-family: 'Inter', sans-serif; }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 10px; }
+
+        /* ── BACKGROUND ── */
+        #bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(37,99,235,.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(37,99,235,.05) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            animation: orbDrift ease-in-out infinite;
+        }
+        .orb1 { width:700px;height:700px;top:-220px;right:-160px;background:radial-gradient(circle,rgba(37,99,235,.22),transparent 68%);animation-duration:9s; }
+        .orb2 { width:450px;height:450px;bottom:100px;left:-120px;background:radial-gradient(circle,rgba(59,130,246,.16),transparent 68%);animation-duration:11s;animation-delay:-4s; }
+        .orb3 { width:320px;height:320px;top:55%;left:45%;background:radial-gradient(circle,rgba(96,165,250,.1),transparent 68%);animation-duration:8s;animation-delay:-2s; }
+
+        @keyframes orbDrift {
+            0%,100%{transform:translate(0,0) scale(1)}
+            33%{transform:translate(28px,-24px) scale(1.04)}
+            66%{transform:translate(-18px,18px) scale(.97)}
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top:0;left:0;right:0;
+            z-index: 1000;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 52px;
+            background: rgba(2,8,23,.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            transition: background .3s, box-shadow .3s;
+        }
+        nav.scrolled { background: rgba(2,8,23,.96); box-shadow: 0 4px 40px rgba(0,0,0,.5); }
+
+        .nav-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 22px;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -.5px;
+        }
+        .nav-logo span { color: var(--blue2); }
+
+        .nav-links { display:flex; gap:28px; list-style:none; align-items:center; }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color .2s;
+            position: relative;
+        }
+        .nav-links a:not(.ncta)::after {
+            content:'';
+            position:absolute;
+            bottom:-3px;left:0;right:0;
+            height:1px;
+            background: var(--blue2);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .25s;
+        }
+        .nav-links a:not(.ncta):hover { color: var(--white); }
+        .nav-links a:not(.ncta):hover::after { transform: scaleX(1); }
+        .ncta {
+            background: linear-gradient(135deg, var(--blue), var(--blue2));
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 700 !important;
+            box-shadow: 0 0 22px rgba(37,99,235,.35);
+            transition: all .25s !important;
+        }
+        .ncta:hover { transform: translateY(-1px); box-shadow: 0 6px 30px rgba(37,99,235,.55) !important; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 52px 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 72px;
+            align-items: center;
+        }
+
+        /* left */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(37,99,235,.1);
+            border: 1px solid var(--bord2);
+            color: var(--glow);
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 13.5px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            margin-bottom: 30px;
+            animation: fadeUp .6s ease both;
+        }
+        .dot-live {
+            width: 8px; height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 7px #22c55e;
+            flex-shrink: 0;
+            animation: livePulse 2s ease-in-out infinite;
+        }
+        @keyframes livePulse { 0%,100%{box-shadow:0 0 7px #22c55e} 50%{box-shadow:none} }
+
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 900;
+            line-height: 1.07;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            animation: fadeUp .7s .15s ease both;
+        }
+        .grad-text {
+            background: linear-gradient(130deg, #3b82f6 0%, #93c5fd 55%, #bfdbfe 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradShift 5s ease infinite;
+        }
+        @keyframes gradShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+        .hero-sub {
+            font-size: 18.5px;
+            color: var(--muted);
+            max-width: 540px;
+            margin-bottom: 40px;
+            line-height: 1.78;
+            animation: fadeUp .7s .3s ease both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            animation: fadeUp .7s .45s ease both;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, var(--blue), var(--blue2));
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 16.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 28px rgba(37,99,235,.45);
+            position: relative;
+            overflow: hidden;
+            transition: transform .22s, box-shadow .22s;
+        }
+        .btn-glow::after {
+            content:'';
+            position:absolute;
+            top:0;left:-100%;width:100%;height:100%;
+            background: linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+            transition: left .5s;
+        }
+        .btn-glow:hover::after { left:100%; }
+        .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 38px rgba(37,99,235,.6); }
+
+        .btn-ghost {
+            background: rgba(255,255,255,.04);
+            color: var(--white);
+            padding: 16px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 16.5px;
+            border: 1px solid rgba(255,255,255,.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all .22s;
+        }
+        .btn-ghost:hover { border-color: var(--blue2); color: var(--glow); background: rgba(37,99,235,.08); }
+
+        .hero-stats {
+            display: flex;
+            gap: 0;
+            animation: fadeUp .7s .6s ease both;
+        }
+        .hero-stat {
+            padding-right: 40px;
+            margin-right: 40px;
+            border-right: 1px solid var(--border);
+        }
+        .hero-stat:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+        .snum {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--white);
+        }
+        .slbl {
+            display: block;
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        /* right visual card */
+        .hero-card {
+            background: rgba(8,18,42,.75);
+            border: 1px solid var(--bord2);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(24px);
+            position: relative;
+            animation: fadeRight .8s .35s ease both;
+        }
+        .hero-card::before {
+            content:'';
+            position:absolute;
+            top:0;left:0;right:0;
+            height:1px;
+            background: linear-gradient(90deg,transparent,var(--blue2),transparent);
+        }
+
+        .hc-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+        .hc-av {
+            width: 58px; height: 58px;
+            background: linear-gradient(135deg, var(--blue), var(--glow));
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 900; font-size: 20px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(37,99,235,.45);
+            flex-shrink: 0;
+        }
+        .hc-info h4 { font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
+        .hc-info span { font-size: 12.5px; color: var(--blue2); font-family:'Inter',sans-serif; }
+
+        .hc-stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .hcs {
+            background: rgba(37,99,235,.08);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            transition: all .2s;
+        }
+        .hcs:hover { background: rgba(37,99,235,.15); border-color: var(--bord2); }
+        .hcs-n { font-family:'Inter',sans-serif; font-size: 21px; font-weight: 800; display:block; }
+        .hcs-l { font-size: 11px; color: var(--muted); }
+
+        .hc-rows { display:flex; flex-direction:column; gap:9px; }
+        .hc-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(255,255,255,.06);
+            border-radius: 10px;
+            padding: 11px 13px;
+            transition: all .22s;
+        }
+        .hc-row:hover { background: rgba(37,99,235,.1); border-color: var(--bord2); }
+        .hc-icon {
+            width: 32px; height: 32px;
+            background: rgba(37,99,235,.15);
+            border-radius: 8px;
+            display:flex;align-items:center;justify-content:center;
+            font-size: 15px; flex-shrink:0;
+        }
+        .hc-rn { font-family:'Inter',sans-serif; font-size:13px; font-weight:600; }
+        .hc-rs { font-size:11.5px; color:var(--muted); }
+
+        /* floating pills */
+        .fpill {
+            position: absolute;
+            background: rgba(8,18,42,.92);
+            border: 1px solid var(--bord2);
+            border-radius: 12px;
+            padding: 9px 15px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            backdrop-filter: blur(16px);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .fpill-1 { top:-18px; left:-24px; animation: fp1 4s ease-in-out infinite; }
+        .fpill-2 { bottom:24px; right:-18px; animation: fp2 5s ease-in-out infinite; }
+        @keyframes fp1 { 0%,100%{transform:translate(0,0) rotate(-2deg)} 50%{transform:translate(4px,-8px) rotate(2deg)} }
+        @keyframes fp2 { 0%,100%{transform:translate(0,0) rotate(1deg)} 50%{transform:translate(-4px,7px) rotate(-1deg)} }
+        .fdot { width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e; }
+
+        /* ── SECTION BASE ── */
+        section { padding: 108px 52px; position:relative; z-index:1; }
+        .container { max-width: 1160px; margin: 0 auto; }
+
+        .tag {
+            display: block;
+            font-family:'Inter',sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--blue2);
+            margin-bottom: 12px;
+        }
+        .sec-title {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+        .sec-sub {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 580px;
+            margin-bottom: 56px;
+            line-height: 1.75;
+        }
+
+        /* scroll reveal */
+        .rv  { opacity:0; transform:translateY(32px); transition:opacity .7s ease,transform .7s ease; }
+        .rvl { opacity:0; transform:translateX(-32px); transition:opacity .7s ease,transform .7s ease; }
+        .rvr { opacity:0; transform:translateX(32px); transition:opacity .7s ease,transform .7s ease; }
+        .rv.on,.rvl.on,.rvr.on { opacity:1; transform:translate(0); }
+        .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+        .d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+        /* ── SERVICES ── */
+        .sec-dark { background: linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%); }
+        .srv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+        .srv {
+            background: rgba(8,18,42,.65);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 38px 28px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+            transition: transform .28s, box-shadow .28s, border-color .28s;
+        }
+        .srv::after {
+            content:'';
+            position:absolute;
+            bottom:0;left:0;right:0;
+            height:2px;
+            background: linear-gradient(90deg,transparent,var(--blue2),var(--glow),transparent);
+            opacity:0;
+            transition:opacity .28s;
+        }
+        .srv:hover { transform:translateY(-6px); border-color:var(--bord2); box-shadow:0 24px 64px rgba(37,99,235,.16); }
+        .srv:hover::after { opacity:1; }
+
+        .srv-num {
+            position:absolute; top:18px; right:22px;
+            font-family:'Inter',sans-serif;
+            font-size:11px; font-weight:700; letter-spacing:2px;
+            color:rgba(37,99,235,.25);
+        }
+        .srv-ico {
+            width:54px; height:54px;
+            background:rgba(37,99,235,.12);
+            border:1px solid var(--bord2);
+            border-radius:14px;
+            display:flex;align-items:center;justify-content:center;
+            font-size:26px;
+            margin-bottom:22px;
+            transition:all .28s;
+        }
+        .srv:hover .srv-ico { background:rgba(37,99,235,.22); box-shadow:0 8px 24px rgba(37,99,235,.28); transform:scale(1.08); }
+        .srv h3 { font-size:21px; font-weight:700; margin-bottom:12px; }
+        .srv p  { color:var(--muted); font-size:15.5px; line-height:1.75; }
+
+        /* ── ABOUT ── */
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:88px; align-items:center; }
+        .about-txt h2 { font-size:42px; font-weight:800; line-height:1.15; margin-bottom:24px; letter-spacing:-.5px; }
+        .about-txt p { color:var(--muted); font-size:17px; line-height:1.82; margin-bottom:20px; }
+        .about-txt p strong { color:var(--white); font-weight:600; }
+
+        .acard {
+            background:rgba(8,18,42,.7);
+            border:1px solid var(--border);
+            border-radius:24px;
+            padding:34px;
+            backdrop-filter:blur(20px);
+            position:relative;
+            overflow:hidden;
+        }
+        .acard::before {
+            content:'';
+            position:absolute;
+            top:0;left:0;right:0;
+            height:1px;
+            background:linear-gradient(90deg,transparent,var(--blue2),transparent);
+        }
+        .acard-top {
+            display:flex;align-items:center;gap:15px;
+            margin-bottom:26px;padding-bottom:22px;
+            border-bottom:1px solid var(--border);
+        }
+        .aav {
+            width:62px;height:62px;
+            background:linear-gradient(135deg,var(--blue),var(--glow));
+            border-radius:17px;
+            display:flex;align-items:center;justify-content:center;
+            font-family:'Inter',sans-serif;font-weight:900;font-size:21px;
+            color:#fff;box-shadow:0 8px 24px rgba(37,99,235,.4);flex-shrink:0;
+        }
+        .acard-top h4 { font-size:18px;font-weight:700;margin-bottom:3px; }
+        .acard-top span { font-size:13px;color:var(--blue2);font-family:'Inter',sans-serif; }
+
+        .chips { display:flex;flex-wrap:wrap;gap:8px; }
+        .chip {
+            background:rgba(37,99,235,.1);
+            border:1px solid var(--bord2);
+            color:var(--glow);
+            padding:6px 14px;
+            border-radius:100px;
+            font-size:13px;
+            font-family:'Inter',sans-serif;font-weight:500;
+            transition:all .2s;cursor:default;
+        }
+        .chip:hover { background:rgba(37,99,235,.22);border-color:var(--blue2);transform:translateY(-1px); }
+
+        /* ── PORTFOLIO ── */
+        .port-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        .pc {
+            background:rgba(8,18,42,.65);
+            border:1px solid var(--border);
+            border-radius:20px;
+            overflow:hidden;
+            backdrop-filter:blur(14px);
+            transition:transform .28s,box-shadow .28s,border-color .28s;
+        }
+        .pc:hover { transform:translateY(-6px); border-color:var(--bord2); box-shadow:0 24px 64px rgba(37,99,235,.16); }
+        .pc-thumb {
+            height:192px;
+            background:linear-gradient(135deg,#060f27,#0f1f44);
+            display:flex;align-items:center;justify-content:center;
+            position:relative;overflow:hidden;
+        }
+        .pc-thumb::after {
+            content:'';
+            position:absolute;inset:0;
+            background:linear-gradient(180deg,transparent 55%,rgba(8,18,42,.85) 100%);
+        }
+        .ptag {
+            position:absolute;top:12px;left:12px;z-index:1;
+            background:rgba(37,99,235,.2);border:1px solid var(--bord2);
+            color:var(--glow);padding:4px 12px;border-radius:100px;
+            font-size:11.5px;font-family:'Inter',sans-serif;font-weight:600;
+            backdrop-filter:blur(8px);
+        }
+        .pico { font-size:46px;display:block;margin-bottom:6px;z-index:1;position:relative; }
+        .pc-body { padding:22px 24px; }
+        .pc-body h3 { font-size:18.5px;font-weight:700;margin-bottom:8px; }
+        .pc-body p { color:var(--muted);font-size:14.5px;margin-bottom:14px;line-height:1.7; }
+        .pc-lnk {
+            color:var(--blue2);text-decoration:none;
+            font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+            display:inline-flex;align-items:center;gap:5px;
+            transition:all .2s;
+        }
+        .pc-lnk:hover { gap:9px;color:var(--glow); }
+
+        /* ── TESTIMONIALS ── */
+        .tc-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+        .tc {
+            background:rgba(8,18,42,.65);
+            border:1px solid var(--border);
+            border-radius:20px;
+            padding:30px 26px;
+            backdrop-filter:blur(14px);
+            position:relative;overflow:hidden;
+            transition:transform .28s,box-shadow .28s,border-color .28s;
+        }
+        .tc::before {
+            content:'"';
+            position:absolute;top:-12px;left:18px;
+            font-size:110px;font-family:Georgia,serif;
+            color:rgba(37,99,235,.09);line-height:1;
+            pointer-events:none;
+        }
+        .tc:hover { border-color:var(--bord2);transform:translateY(-4px);box-shadow:0 20px 56px rgba(37,99,235,.13); }
+        .t-stars { color:#f59e0b;font-size:17px;margin-bottom:14px;letter-spacing:2px; }
+        .t-q { font-size:15.5px;color:var(--muted);line-height:1.82;margin-bottom:24px;font-style:italic;position:relative;z-index:1; }
+        .t-auth { display:flex;align-items:center;gap:12px; }
+        .tav {
+            width:44px;height:44px;border-radius:11px;
+            background:linear-gradient(135deg,var(--blue),var(--glow));
+            display:flex;align-items:center;justify-content:center;
+            font-family:'Inter',sans-serif;font-weight:800;font-size:14.5px;
+            color:#fff;flex-shrink:0;
+        }
+        .t-nm { font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:2px; }
+        .t-rl { font-size:13px;color:var(--muted); }
+
+        /* ── BOOKING ── */
+        .bk-hd { text-align:center;max-width:740px;margin:0 auto 44px; }
+        .bk-hd .sec-sub { margin:0 auto; }
+        .perks {
+            display:flex;justify-content:center;gap:28px;flex-wrap:wrap;
+            margin-bottom:48px;
+        }
+        .perk {
+            display:flex;align-items:center;gap:9px;
+            font-family:'Inter',sans-serif;font-size:15px;color:var(--muted);
+        }
+        .pchk {
+            width:26px;height:26px;
+            background:rgba(37,99,235,.14);border:1px solid var(--bord2);
+            border-radius:50%;display:flex;align-items:center;justify-content:center;
+            font-size:12px;color:var(--glow);
+        }
+        .cal-wrap {
+            max-width:980px;margin:0 auto;
+            border-radius:20px;overflow:hidden;
+            border:1px solid var(--border);
+            box-shadow:0 0 80px rgba(37,99,235,.1);
+            position:relative;
+        }
+        .cal-wrap::before {
+            content:'';position:absolute;top:0;left:0;right:0;height:1px;
+            background:linear-gradient(90deg,transparent,var(--blue2),transparent);
+            z-index:1;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background:var(--bg);
+            border-top:1px solid var(--border);
+            padding:42px 52px;
+            position:relative;z-index:1;
+        }
+        .ft-in {
+            max-width:1160px;margin:0 auto;
+            display:flex;justify-content:space-between;align-items:center;
+            flex-wrap:wrap;gap:20px;
+        }
+        .ft-logo {
+            font-family:'Inter',sans-serif;font-weight:900;
+            font-size:20px;letter-spacing:-.5px;
+            text-decoration:none;color:var(--white);
+        }
+        .ft-logo span { color:var(--blue2); }
+        .ft-links { display:flex;gap:24px;list-style:none; }
+        .ft-links a { color:var(--muted);text-decoration:none;font-size:15px;transition:color .2s; }
+        .ft-links a:hover { color:var(--white); }
+        .ft-copy { color:var(--muted);font-size:13px; }
+
+        /* ── KEYFRAMES ── */
+        @keyframes fadeUp   { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeRight{ from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1060px){
+            .hero-inner{grid-template-columns:1fr}
+            .hero-card,.fpill{display:none}
+            .about-grid{grid-template-columns:1fr;gap:52px}
+        }
+        @media(max-width:880px){
+            .srv-grid,.port-grid,.tc-grid{grid-template-columns:1fr 1fr}
+            .hero h1{font-size:46px}
+            nav{padding:0 24px}
+            .nav-links{display:none}
+        }
+        @media(max-width:580px){
+            section{padding:80px 24px}
+            .hero{padding:100px 24px 80px}
+            .hero h1{font-size:34px;letter-spacing:-.5px}
+            .sec-title{font-size:30px}
+            .srv-grid,.port-grid,.tc-grid{grid-template-columns:1fr}
+            .hero-stats{flex-direction:column;gap:20px}
+            .hero-stat{border-right:none;padding-right:0;margin-right:0;border-bottom:1px solid var(--border);padding-bottom:20px;margin-bottom:0}
+            .hero-stat:last-child{border-bottom:none;padding-bottom:0}
+            footer{padding:36px 24px}
+            .ft-in{flex-direction:column;align-items:flex-start}
+            .perks{flex-direction:column;align-items:center}
+        }
+    </style>
+</head>
+<body>
+
+<!-- BG -->
+<div id="bg-layer">
+    <div class="bg-grid"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#" class="nav-logo">Jannatul<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#booking" class="ncta">Book a Free Call</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+        <!-- LEFT -->
+        <div>
+            <div class="hero-badge">
+                <span class="dot-live"></span>
+                Available for projects &nbsp;·&nbsp; Dhaka, Bangladesh
+            </div>
+            <h1>I Build <span class="grad-text">AI-Powered</span><br>WordPress Websites<br>That Grow Your Business</h1>
+            <p class="hero-sub">Hi, I'm Jannatul Mawa — a WordPress developer who combines intelligent AI with smart web design. Your website should generate leads, answer questions, and work for you 24/7.</p>
+            <div class="hero-btns">
+                <a href="#booking" class="btn-glow">&#128197; Book a Free Strategy Call</a>
+                <a href="#work" class="btn-ghost">View My Work &rarr;</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="snum" data-count="6" data-suf="+">6+</span>
+                    <span class="slbl">Websites Delivered</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="snum" data-count="3" data-suf="+">3+</span>
+                    <span class="slbl">Years Experience</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="snum" data-count="100" data-suf="%">100%</span>
+                    <span class="slbl">Client Satisfaction</span>
+                </div>
+            </div>
+        </div>
+        <!-- RIGHT CARD -->
+        <div style="position:relative">
+            <div class="fpill fpill-1"><span class="fdot"></span> AI Integration Active</div>
+            <div class="hero-card">
+                <div class="hc-top">
+                    <div class="hc-av">JM</div>
+                    <div class="hc-info">
+                        <h4>Jannatul Mawa</h4>
+                        <span>&#129302; AI WordPress Developer</span>
+                    </div>
+                </div>
+                <div class="hc-stats">
+                    <div class="hcs"><span class="hcs-n">6+</span><div class="hcs-l">Projects</div></div>
+                    <div class="hcs"><span class="hcs-n">3+</span><div class="hcs-l">Years</div></div>
+                    <div class="hcs"><span class="hcs-n">100%</span><div class="hcs-l">Satisfied</div></div>
+                </div>
+                <div class="hc-rows">
+                    <div class="hc-row">
+                        <div class="hc-icon">&#129302;</div>
+                        <div><div class="hc-rn">AI WordPress Dev</div><div class="hc-rs">Chatbots & automation</div></div>
+                    </div>
+                    <div class="hc-row">
+                        <div class="hc-icon">&#127760;</div>
+                        <div><div class="hc-rn">Custom WordPress</div><div class="hc-rs">Built from scratch</div></div>
+                    </div>
+                    <div class="hc-row">
+                        <div class="hc-icon">&#128205;</div>
+                        <div><div class="hc-rn">Local Business Design</div><div class="hc-rs">Rank & convert locally</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="fpill fpill-2">&#9889; WordPress + AI</div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec-dark" id="services">
+    <div class="container">
+        <span class="tag rv">What I Do</span>
+        <h2 class="sec-title rv d1">Services Built to Move<br>Your Business Forward</h2>
+        <p class="sec-sub rv d2">Whether starting fresh or levelling up, I build digital experiences that turn visitors into real paying customers.</p>
+        <div class="srv-grid">
+            <div class="srv rv d1">
+                <span class="srv-num">01</span>
+                <div class="srv-ico">&#129302;</div>
+                <h3>AI WordPress Development</h3>
+                <p>I embed intelligent features — AI chatbots, smart automation, lead capture — directly into your WordPress site so it works for you around the clock, not just when you're online.</p>
+            </div>
+            <div class="srv rv d2">
+                <span class="srv-num">02</span>
+                <div class="srv-ico">&#127760;</div>
+                <h3>Custom WordPress Development</h3>
+                <p>Pixel-perfect, hand-crafted websites built from scratch around your brand, goals, and audience. No bloated templates. No shortcuts. Clean, fast, purposeful builds only.</p>
+            </div>
+            <div class="srv rv d3">
+                <span class="srv-num">03</span>
+                <div class="srv-ico">&#128205;</div>
+                <h3>Local Business Website Design</h3>
+                <p>Get discovered by customers in your city. Fast, professional sites built to rank on Google and convert local searchers into loyal paying customers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-txt rvl">
+                <span class="tag">My Story</span>
+                <h2>From Curious Developer to AI WordPress Specialist</h2>
+                <p>Back in 2023, I noticed something most developers were ignoring — <strong>businesses needed more than a pretty website.</strong> They needed a digital team member that answers questions at 3am, captures leads while they sleep, and makes them look bigger than they are.</p>
+                <p>That gap became my mission. I dove deep into combining <strong>WordPress's power with AI's intelligence</strong> — and haven't looked back. I've since delivered 6 websites across different industries, each built to solve a real business problem.</p>
+                <p>Today I work exclusively with business owners who are <strong>serious about growth.</strong> If you want a website that pulls its own weight every single day, let's talk.</p>
+                <a href="#booking" class="btn-glow" style="margin-top:16px;display:inline-flex">Start the Conversation &rarr;</a>
+            </div>
+            <div class="rvr">
+                <div class="acard">
+                    <div class="acard-top">
+                        <div class="aav">JM</div>
+                        <div>
+                            <h4>Jannatul Mawa</h4>
+                            <span>AI WordPress Developer · Dhaka, Bangladesh</span>
+                        </div>
+                    </div>
+                    <div class="chips">
+                        <span class="chip">WordPress</span>
+                        <span class="chip">AI Integration</span>
+                        <span class="chip">WooCommerce</span>
+                        <span class="chip">Elementor</span>
+                        <span class="chip">AI Chatbots</span>
+                        <span class="chip">Local SEO</span>
+                        <span class="chip">Lead Generation</span>
+                        <span class="chip">Custom Themes</span>
+                        <span class="chip">UI / UX Design</span>
+                        <span class="chip">Page Speed</span>
+                        <span class="chip">Automation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="sec-dark" id="work">
+    <div class="container">
+        <span class="tag rv">My Work</span>
+        <h2 class="sec-title rv d1">6 Websites. Real Clients.<br>Real Results.</h2>
+        <p class="sec-sub rv d2">Every project started with a business problem and ended with a solution that actually works.</p>
+        <div class="port-grid">
+            <div class="pc rv d1">
+                <div class="pc-thumb"><span class="ptag">AI WordPress</span><span class="pico">&#129302;</span></div>
+                <div class="pc-body">
+                    <h3>AI Business Website</h3>
+                    <p>Smart WordPress site with integrated AI chatbot for lead capture and 24/7 customer support.</p>
+                    <a href="#" class="pc-lnk">View Project &rarr;</a>
+                </div>
+            </div>
+            <div class="pc rv d2">
+                <div class="pc-thumb"><span class="ptag">Local Business</span><span class="pico">&#128205;</span></div>
+                <div class="pc-body">
+                    <h3>Local Business Website</h3>
+                    <p>Location-optimised site helping a local business rank on Google and attract nearby customers.</p>
+                    <a href="#" class="pc-lnk">View Project &rarr;</a>
+                </div>
+            </div>
+            <div class="pc rv d3">
+                <div class="pc-thumb"><span class="ptag">Custom WordPress</span><span class="pico">&#127760;</span></div>
+                <div class="pc-body">
+                    <h3>Custom Brand Website</h3>
+                    <p>Fully bespoke WordPress site built from scratch around a brand's identity and conversion goals.</p>
+                    <a href="#" class="pc-lnk">View Project &rarr;</a>
+                </div>
+            </div>
+            <div class="pc rv d2">
+                <div class="pc-thumb"><span class="ptag">AI WordPress</span><span class="pico">&#9889;</span></div>
+                <div class="pc-body">
+                    <h3>AI-Powered Service Site</h3>
+                    <p>Service website with AI FAQ assistant, automated booking flow, and a conversion-focused design.</p>
+                    <a href="#" class="pc-lnk">View Project &rarr;</a>
+                </div>
+            </div>
+            <div class="pc rv d3">
+                <div class="pc-thumb"><span class="ptag">Local Business</span><span class="pico">&#127978;</span></div>
+                <div class="pc-body">
+                    <h3>Retail Business Site</h3>
+                    <p>Professional site with product showcase, click-to-call, and Google Business profile integration.</p>
+                    <a href="#" class="pc-lnk">View Project &rarr;</a>
+                </div>
+            </div>
+            <div class="pc rv d4">
+                <div class="pc-thumb"><span class="ptag">Custom WordPress</span><span class="pico">&#10024;</span></div>
+                <div class="pc-body">
+                    <h3>Professional Portfolio Site</h3>
+                    <p>Elegant WordPress portfolio designed to showcase services and attract high-value clients.</p>
+                    <a href="#" class="pc-lnk">View Project &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+    <div class="container">
+        <span class="tag rv">Client Words</span>
+        <h2 class="sec-title rv d1">What My Clients Say</h2>
+        <p class="sec-sub rv d2">Real feedback from real business owners — nothing speaks louder than results.</p>
+        <div class="tc-grid">
+            <div class="tc rv d1">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="t-q">"Jannatul delivered a website that completely transformed our online presence. The AI chatbot alone saves us hours of customer service work every week. I wish I'd hired her sooner."</p>
+                <div class="t-auth">
+                    <div class="tav">SA</div>
+                    <div><div class="t-nm">Sarah Ahmed</div><div class="t-rl">Business Owner</div></div>
+                </div>
+            </div>
+            <div class="tc rv d2">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="t-q">"I needed a local business website fast. Jannatul nailed it — professional, fast-loading, exactly what I envisioned. My phone started ringing within a week of launch."</p>
+                <div class="t-auth">
+                    <div class="tav">MR</div>
+                    <div><div class="t-nm">Mohammed Rahman</div><div class="t-rl">Restaurant Owner</div></div>
+                </div>
+            </div>
+            <div class="tc rv d3">
+                <div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="t-q">"Seamless from start to finish. She understood my vision immediately and delivered something better than I imagined. The AI features are a genuine game-changer for my business."</p>
+                <div class="t-auth">
+                    <div class="tav">FK</div>
+                    <div><div class="t-nm">Fatema Khan</div><div class="t-rl">Business Consultant</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec-dark" id="booking">
+    <div class="container">
+        <div class="bk-hd rv">
+            <span class="tag" style="display:block;text-align:center">Let's Work Together</span>
+            <h2 class="sec-title">Ready for a Website That<br>Actually Works for You?</h2>
+            <p class="sec-sub">Book a free 30-minute strategy call. No pressure, no pitch — just an honest conversation about your goals and how I can help you reach them.</p>
+        </div>
+        <div class="perks rv d1">
+            <div class="perk"><div class="pchk">&#10003;</div> 100% Free, No Obligation</div>
+            <div class="perk"><div class="pchk">&#10003;</div> 30 Minutes, Focused on You</div>
+            <div class="perk"><div class="pchk">&#10003;</div> Walk Away with a Clear Plan</div>
+        </div>
+        <div class="cal-wrap rv d2">
+            <div class="calendly-inline-widget" data-url="https://calendly.com/jannatulmawa8633/30min" style="min-width:320px;height:700px;"></div>
+            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="ft-in">
+        <a href="#" class="ft-logo">Jannatul<span>.</span></a>
+        <ul class="ft-links">
+            <li><a href="mailto:jannatulmawa8633@gmail.com">jannatulmawa8633@gmail.com</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+        <p class="ft-copy">&copy; 2026 Jannatul Mawa. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), {passive:true});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, {threshold: 0.1, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el => obs.observe(el));
+
+// Counter animation on hero stats
+function runCount(el) {
+    const target = +el.dataset.count;
+    const suf    = el.dataset.suf || '';
+    const dur    = 1600;
+    const fps    = 60;
+    const steps  = dur / (1000 / fps);
+    let cur = 0;
+    const inc = target / steps;
+    const tick = setInterval(() => {
+        cur = Math.min(cur + inc, target);
+        el.textContent = Math.floor(cur) + suf;
+        if (cur >= target) clearInterval(tick);
+    }, 1000 / fps);
+}
+
+const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if(e.isIntersecting){ runCount(e.target); cObs.unobserve(e.target); }
+    });
+}, {threshold: 0.6});
+document.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0' + (el.dataset.suf||''); cObs.observe(el); });
+
+// Particles
+const layer = document.getElementById('bg-layer');
+for(let i = 0; i < 22; i++){
+    const p = document.createElement('div');
+    Object.assign(p.style, {
+        position:'absolute',
+        left: Math.random()*100+'%',
+        width: (Math.random()*2+1)+'px',
+        height:(Math.random()*2+1)+'px',
+        background:'#3b82f6',
+        borderRadius:'50%',
+        opacity: (Math.random()*.4+.1).toFixed(2),
+        animation:`orbDrift ${Math.random()*12+8}s ease-in-out ${Math.random()*6}s infinite`,
+        top: Math.random()*100+'%'
+    });
+    layer.appendChild(p);
+}
+</script>
+</body>
+</html>
